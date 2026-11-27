@@ -1,0 +1,59 @@
+replicaCount: 1
+
+image:
+  # Build and push with deploy/build-images.sh, then point this at your registry.
+  repository: registry.example.org/auth
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8081
+  targetPort: 8081
+
+app:
+  name: auth
+  namespace: cap-prod-auth
+  port: 8081
+  logLevel: INFO
+  serviceVersion: "0.1.0"
+  environment: prod
+
+auth:
+  tokenSecret: ""
+  refreshTokenSecret: ""
+  tokenExpirationSeconds: 3600
+  refreshTokenExpirationSeconds: "2592000"
+  jwtIssuer: clinical-ai-platform-auth
+  jwtAudience: clinical-ai-platform
+  usersJson: ""
+  clientTokenTtlSeconds: "3600"
+
+persistence:
+  enabled: true
+  size: 1Gi
+  storageClass: ""
+  dbPath: /data/clients.db
+
+
+serviceMonitor:
+  enabled: false
+  interval: 15s
+  scrapeTimeout: 10s
+  path: /metrics
+  additionalLabels: {}
+
+resources: {}
+
+podLabels: {}
+podAnnotations: {}
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+tracing:
+  enabled: "false"
+  serviceName: auth
+  serviceNamespace: cap-prod-auth
+  endpoint: http://tempo.observability.svc.cluster.local:4318/v1/traces

@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Per-installation Helm overrides (domain, TLS secret, registry)
+*.local.yaml
+
+# Local benchmark logs
+research/paper/results/*.log
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store

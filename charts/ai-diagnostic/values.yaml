@@ -1,0 +1,59 @@
+replicaCount: 1
+
+image:
+  # Build and push with deploy/build-images.sh, then point this at your registry.
+  repository: registry.example.org/ai-diagnostic
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8083
+  targetPort: 8083
+
+app:
+  name: ai-diagnostic
+  namespace: cap-prod-ai-diagnostic
+  port: 8083
+  logLevel: INFO
+  serviceVersion: "0.1.0"
+  environment: prod
+  vllmReasoningUrl: http://vllm-reasoning.cap-prod-vllm-reasoning.svc.cluster.local:8000
+  vllmReasoningModel: Qwen/Qwen2.5-32B-Instruct-AWQ
+  vllmTimeoutSeconds: "120"
+  maxTokens: "1024"
+  temperature: "0.1"
+  clinicalRagUrl: http://clinical-rag.cap-prod-clinical-rag.svc.cluster.local:8085
+  # Disabled: with the evaluated store (few cases, generic multilingual
+  # embedding) there is no reliable separation between genuine and false
+  # matches; a truly similar case can score lower than an unrelated one (see
+  # research/paper/results/findings_study2.md). Raising the threshold does not
+  # fix this; re-enabling requires a different retrieval method (e.g.,
+  # weighting by LOINC-code overlap, not only text similarity).
+  clinicalRagEnabled: "false"
+  clinicalRagTopK: "3"
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: "1"
+    memory: 1Gi
+
+podLabels: {}
+podAnnotations: {}
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+tracing:
+  enabled: "false"
+  serviceName: ai-diagnostic
+  serviceNamespace: cap-prod-ai-diagnostic
+  endpoint: http://tempo.observability.svc.cluster.local:4318/v1/traces
+
+# Create a Prometheus Operator ServiceMonitor (requires the monitoring.coreos.com CRDs).
+serviceMonitor:
+  enabled: false

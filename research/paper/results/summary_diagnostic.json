@@ -1,0 +1,202 @@
+{
+  "n_cases": 20,
+  "with_rag": {
+    "top1_accuracy": 0.9,
+    "top3_accuracy": 0.95
+  },
+  "without_rag": {
+    "top1_accuracy": 0.9,
+    "top3_accuracy": 0.95
+  },
+  "final_disabled": {
+    "top1_accuracy": 0.85,
+    "top3_accuracy": 0.9
+  },
+  "cases_differing_with_vs_without_rag": [],
+  "cases_differing_between_runs_without_rag": [
+    "case_11_sjogren",
+    "case_12_sjogren"
+  ],
+  "cases": {
+    "case_01_sle": {
+      "top1_with_rag": true,
+      "top3_with_rag": true,
+      "top1_without_rag": true,
+      "top3_without_rag": true,
+      "top1_final_disabled": true,
+      "top3_final_disabled": true,
+      "note": ""
+    },
+    "case_02_sle": {
+      "top1_with_rag": true,
+      "top3_with_rag": true,
+      "top1_without_rag": true,
+      "top3_without_rag": true,
+      "top1_final_disabled": true,
+      "top3_final_disabled": true,
+      "note": ""
+    },
+    "case_03_sle": {
+      "top1_with_rag": true,
+      "top3_with_rag": true,
+      "top1_without_rag": true,
+      "top3_without_rag": true,
+      "top1_final_disabled": true,
+      "top3_final_disabled": true,
+      "note": ""
+    },
+    "case_04_sle": {
+      "top1_with_rag": true,
+      "top3_with_rag": true,
+      "top1_without_rag": true,
+      "top3_without_rag": true,
+      "top1_final_disabled": true,
+      "top3_final_disabled": true,
+      "note": ""
+    },
+    "case_05_aps": {
+      "top1_with_rag": true,
+      "top3_with_rag": true,
+      "top1_without_rag": true,
+      "top3_without_rag": true,
+      "top1_final_disabled": true,
+      "top3_final_disabled": true,
+      "note": ""
+    },
+    "case_06_aps": {
+      "top1_with_rag": true,
+      "top3_with_rag": true,
+      "top1_without_rag": true,
+      "top3_without_rag": true,
+      "top1_final_disabled": true,
+      "top3_final_disabled": true,
+      "note": ""
+    },
+    "case_07_aps": {
+      "top1_with_rag": true,
+      "top3_with_rag": true,
+      "top1_without_rag": true,
+      "top3_without_rag": true,
+      "top1_final_disabled": true,
+      "top3_final_disabled": true,
+      "note": "Confirmed diagnosis is compound (SLE + secondary APS); the model put APS at #1, which counts as correct because it is a real component."
+    },
+    "case_08_aps": {
+      "top1_with_rag": true,
+      "top3_with_rag": true,
+      "top1_without_rag": true,
+      "top3_without_rag": true,
+      "top1_final_disabled": true,
+      "top3_final_disabled": true,
+      "note": ""
+    },
+    "case_09_aps": {
+      "top1_with_rag": true,
+      "top3_with_rag": true,
+      "top1_without_rag": true,
+      "top3_without_rag": true,
+      "top1_final_disabled": true,
+      "top3_final_disabled": true,
+      "note": "APS is 'possible' in the original article; SLE (the main component) is correctly at #1."
+    },
+    "case_10_sjogren": {
+      "top1_with_rag": true,
+      "top3_with_rag": true,
+      "top1_without_rag": true,
+      "top3_without_rag": true,
+      "top1_final_disabled": true,
+      "top3_final_disabled": true,
+      "note": ""
+    },
+    "case_11_sjogren": {
+      "top1_with_rag": false,
+      "top3_with_rag": true,
+      "top1_without_rag": false,
+      "top3_without_rag": true,
+      "top1_final_disabled": false,
+      "top3_final_disabled": false,
+      "note": "After the threshold fix, WITH retrieval gives top-1 = 'Stevens-Johnson syndrome or Sjögren syndrome' (bundled, not clean): counts as top-3, not top-1, same as WITHOUT retrieval. Before the fix, WITH retrieval missed it entirely. A limitation of the model on this presentation, independent of retrieval. In the final confirmation run (retrieval disabled, results/diagnostic_raw/final_state_rag_disabled/) Sjögren also drops out of the top-3 (a list of only 2 diagnoses, without Sjögren): an additional regression relative to the original 'without_rag' run, found in the content review of 2026-10-05."
+    },
+    "case_12_sjogren": {
+      "top1_with_rag": true,
+      "top3_with_rag": true,
+      "top1_without_rag": true,
+      "top3_without_rag": true,
+      "top1_final_disabled": false,
+      "top3_final_disabled": true,
+      "note": "After the minimum similarity threshold (0.6) was added to ai-diagnostic, WITH retrieval gets top-1 right, same as WITHOUT retrieval. Before the fix, WITH retrieval gave top-1 APS (incorrect) because the only case in the clinical-rag store (similarity 0.375, a 69-year-old patient with metabolic syndrome, 'thrombocytopenia without autoimmune etiology') was injected even though it was irrelevant. In the final confirmation run (retrieval disabled) top-1 is incorrect again (APS), identical to the original pre-fix failure. This is the documented self-correction: the 'fix' observed here was sampling chance (temperature=0.1), not a causal effect of the threshold."
+    },
+    "case_13_ra": {
+      "top1_with_rag": true,
+      "top3_with_rag": true,
+      "top1_without_rag": true,
+      "top3_without_rag": true,
+      "top1_final_disabled": true,
+      "top3_final_disabled": true,
+      "note": ""
+    },
+    "case_14_ra_distractor": {
+      "top1_with_rag": false,
+      "top3_with_rag": false,
+      "top1_without_rag": false,
+      "top3_without_rag": false,
+      "top1_final_disabled": false,
+      "top3_final_disabled": false,
+      "note": "Distractor case: the true diagnosis is paraneoplastic arthritis from gastric adenocarcinoma, NOT rheumatoid arthritis. All three conditions (with retrieval, without retrieval, retrieval disabled) put 'rheumatoid arthritis' at top-1 despite oncological red flags (12 kg weight loss, anemia, markedly elevated CRP/ESR): the system did not consider malignancy in the differential in any run."
+    },
+    "case_15_mctd": {
+      "top1_with_rag": true,
+      "top3_with_rag": true,
+      "top1_without_rag": true,
+      "top3_without_rag": true,
+      "top1_final_disabled": true,
+      "top3_final_disabled": true,
+      "note": ""
+    },
+    "case_16_mctd": {
+      "top1_with_rag": true,
+      "top3_with_rag": true,
+      "top1_without_rag": true,
+      "top3_without_rag": true,
+      "top1_final_disabled": true,
+      "top3_final_disabled": true,
+      "note": "'Mixed overlap syndrome' counts as a synonym of MCTD."
+    },
+    "case_17_mctd": {
+      "top1_with_rag": true,
+      "top3_with_rag": true,
+      "top1_without_rag": true,
+      "top3_without_rag": true,
+      "top1_final_disabled": true,
+      "top3_final_disabled": true,
+      "note": "'Mixed overlap syndrome' counts as a synonym of MCTD."
+    },
+    "case_18_rhupus": {
+      "top1_with_rag": true,
+      "top3_with_rag": true,
+      "top1_without_rag": true,
+      "top3_without_rag": true,
+      "top1_final_disabled": true,
+      "top3_final_disabled": true,
+      "note": "True diagnosis is Rhupus (RA + SLE). The model does not use the term 'Rhupus', but its top-1/2 cover both real components."
+    },
+    "case_19_rhupus": {
+      "top1_with_rag": true,
+      "top3_with_rag": true,
+      "top1_without_rag": true,
+      "top3_without_rag": true,
+      "top1_final_disabled": true,
+      "top3_final_disabled": true,
+      "note": "Same criterion as case_18."
+    },
+    "case_20_rhupus": {
+      "top1_with_rag": true,
+      "top3_with_rag": true,
+      "top1_without_rag": true,
+      "top3_without_rag": true,
+      "top1_final_disabled": true,
+      "top3_final_disabled": true,
+      "note": "Same criterion as case_18."
+    }
+  }
+}

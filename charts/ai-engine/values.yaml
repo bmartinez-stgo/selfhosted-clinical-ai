@@ -1,0 +1,72 @@
+replicaCount: 1
+
+image:
+  # Build and push with deploy/build-images.sh, then point this at your registry.
+  repository: registry.example.org/ai-engine
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8090
+  targetPort: 8090
+
+app:
+  name: ai-engine
+  namespace: cap-prod-ai-engine
+  port: 8090
+  logLevel: DEBUG
+  debugLogging: "true"
+  serviceVersion: "0.1.0"
+  environment: prod
+  engineBackend: vllm
+  engineId: reducto/RolmOCR
+  maxNewTokens: "2048"
+  temperature: "0"
+  devicePreference: cpu
+  hfHome: /var/cache/huggingface
+  transformersCache: /var/cache/huggingface/transformers
+  generatedPreviewChars: "2000"
+  pytorchCudaAllocConf: expandable_segments:True
+  vllmUrl: http://vllm-server.cap-prod-vllm-server.svc.cluster.local:8000
+  vllmTimeoutSeconds: "120"
+
+gpu:
+  enabled: false
+  count: 1
+
+resources:
+  requests:
+    cpu: "500m"
+    memory: 512Mi
+  limits:
+    cpu: "2"
+    memory: 1Gi
+
+cache:
+  mountPath: /var/cache/huggingface
+  persistence:
+    enabled: false
+    existingClaim: ""
+    storageClassName: local-path
+    accessModes:
+      - ReadWriteOnce
+    size: 30Gi
+
+podLabels: {}
+podAnnotations: {}
+
+runtimeClassName: nvidia
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+tracing:
+  enabled: "false"
+  serviceName: ai-engine
+  serviceNamespace: cap-prod-ai-engine
+  endpoint: http://tempo.observability.svc.cluster.local:4318/v1/traces
+
+# Create a Prometheus Operator ServiceMonitor (requires the monitoring.coreos.com CRDs).
+serviceMonitor:
+  enabled: false
