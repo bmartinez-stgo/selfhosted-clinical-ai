@@ -2,7 +2,7 @@
 
 A self-hosted, open-source platform that extracts structured results from laboratory report PDFs and produces a ranked differential diagnosis for autoimmune disease. It runs entirely on consumer GPUs inside a Kubernetes (K3s) cluster: no patient data leaves the cluster and no cloud inference API is used.
 
-This repository is the reproducibility artifact for an evaluation of the platform in two studies: laboratory-report extraction accuracy (150 synthetic reports) and autoimmune diagnostic concordance (20 published cases). It contains the code, Helm charts, benchmark data, raw model outputs, and scoring scripts **exactly as evaluated**. The platform has continued to evolve separately since the evaluation; those later changes are intentionally not included here.
+This repository is the reproducibility artifact for the article *Clinical artificial intelligence without the cloud for laboratory report extraction and autoimmune diagnostic support on consumer hardware*, which evaluates the platform in two studies: laboratory-report extraction accuracy (150 synthetic reports) and autoimmune diagnostic concordance (20 published cases). It contains the code, Helm charts, benchmark data, raw model outputs, and scoring scripts **exactly as evaluated**. The platform has continued to evolve separately since the evaluation; those later changes are intentionally not included here.
 
 > **Research use only.** This system has not undergone clinical validation or regulatory review and must not be used for autonomous diagnosis. All laboratory reports in this repository are synthetic. The diagnostic cases come from published, open-access case reports, each cited by DOI/PMCID.
 
